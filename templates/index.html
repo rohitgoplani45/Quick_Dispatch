@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Dispatcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Order Dispatcher</h1>
+
+    <section class="card">
+      <h2>Add an order</h2>
+      <form id="order-form">
+        <label>Order ID <input name="order_id" required></label>
+        <label>Items <input name="items" required></label>
+        <label>Location X <input name="x" type="number" step="any" required></label>
+        <label>Location Y <input name="y" type="number" step="any" required></label>
+        <label>Priority <input name="priority" type="number" value="0"></label>
+        <label>Deadline (minutes) <input name="deadline" type="number" min="0" step="any"></label>
+        <button type="submit">Add order</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Dispatch</h2>
+      <button id="dispatch-button">Dispatch next order</button>
+      <p id="message" role="status"></p>
+      <div id="active-orders"></div>
+    </section>
+
+    <section class="card">
+      <h2>Stats</h2>
+      <button id="refresh-button">Refresh stats</button>
+      <pre id="stats">Loading…</pre>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
