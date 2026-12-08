@@ -148,8 +148,8 @@ class Dispatcher:
 def create_app(partners=None):
     app = Flask(__name__)
     dispatcher = Dispatcher(partners or [
-        BikePartner("Alex", (0, 0)),
-        CyclePartner("Sam", (5, 2)),
+        BikePartner("Derek", (0, 0)),
+        CyclePartner("Samarth", (5, 2)),
     ])
     app.config["DISPATCHER"] = dispatcher
 
